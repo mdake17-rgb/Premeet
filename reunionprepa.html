@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Réunion Préparatoire – Edu-Togo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vert: #0A7C4E;
+    --vert-clair: #12A066;
+    --vert-pale: #E6F5EE;
+    --jaune: #F5C842;
+    --jaune-clair: #FFF8DC;
+    --rouge: #D94F3B;
+    --noir: #111;
+    --gris: #555;
+    --gris-clair: #f0f0ec;
+    --blanc: #FAFAF8;
+    --shadow: 0 2px 16px rgba(10,124,78,0.10);
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanc);
+    color: var(--noir);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--vert);
+    color: white;
+    padding: 28px 36px 22px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .header-left h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .header-left .subtitle {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    opacity: 0.82;
+    font-weight: 300;
+  }
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+  .badge {
+    background: var(--jaune);
+    color: var(--noir);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+  .header-meta .time {
+    font-size: 0.82rem;
+    opacity: 0.75;
+  }
+
+  /* TIMER */
+  .timer-bar {
+    background: #07643f;
+    padding: 10px 36px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .timer-display {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--jaune);
+    min-width: 80px;
+  }
+  .timer-label {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.83rem;
+  }
+  .timer-controls {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 7px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-jaune { background: var(--jaune); color: var(--noir); }
+  .btn-jaune:hover { background: #e8b820; }
+  .btn-blanc { background: rgba(255,255,255,0.15); color: white; }
+  .btn-blanc:hover { background: rgba(255,255,255,0.25); }
+  .btn-rouge { background: var(--rouge); color: white; }
+  .btn-rouge:hover { background: #b83a28; }
+  .btn-vert { background: var(--vert-clair); color: white; }
+  .btn-vert:hover { background: #0e8a58; }
+
+  /* LAYOUT */
+  .main {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+    min-height: calc(100vh - 130px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: white;
+    border-right: 1px solid #e4e4e0;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    height: calc(100vh - 130px);
+    overflow-y: auto;
+  }
+  .sidebar-section {
+    padding: 0 16px;
+    margin-bottom: 20px;
+  }
+  .sidebar-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gris);
+    padding: 0 4px;
+    margin-bottom: 8px;
+  }
+  .agenda-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.16s;
+    margin-bottom: 2px;
+    border: 2px solid transparent;
+  }
+  .agenda-item:hover { background: var(--gris-clair); }
+  .agenda-item.active { background: var(--vert-pale); border-color: var(--vert); }
+  .agenda-item.done { opacity: 0.5; }
+  .agenda-item.done .item-num { background: #ccc; }
+  .item-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--vert);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .item-info { flex: 1; min-width: 0; }
+  .item-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .item-duration {
+    font-size: 0.7rem;
+    color: var(--gris);
+  }
+  .item-check {
+    width: 18px; height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+  .item-check.checked { background: var(--vert); border-color: var(--vert); color: white; }
+
+  /* PARTICIPANTS LIST */
+  .participant-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin: 2px;
+  }
+  .chip-vert { background: var(--vert-pale); color: var(--vert); }
+  .chip-jaune { background: var(--jaune-clair); color: #8a6e00; }
+  .chip-gris { background: var(--gris-clair); color: var(--gris); }
+
+  /* MAIN CONTENT */
+  .content {
+    padding: 28px 36px;
+    overflow-y: auto;
+  }
+
+  /* SECTION CARDS */
+  .section-card {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #e8e8e4;
+    margin-bottom: 20px;
+    overflow: hidden;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .section-card.visible { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .section-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid #f0f0ea;
+    background: var(--gris-clair);
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--vert);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    flex: 1;
+  }
+  .duration-pill {
+    background: var(--jaune);
+    color: var(--noir);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .section-body { padding: 20px 24px; }
+
+  /* POINTS LIST */
+  .points-list { list-style: none; }
+  .points-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid #f4f4f0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .points-list li:last-child { border-bottom: none; }
+  .bullet {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--vert-clair);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* ROLES GRID */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .role-card {
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1.5px solid;
+  }
+  .role-card.sika { border-color: var(--vert); background: var(--vert-pale); }
+  .role-card.pamela { border-color: #9b59b6; background: #f5eefb; }
+  .role-card.tresor { border-color: #2980b9; background: #eaf4fb; }
+  .role-card.david { border-color: var(--rouge); background: #fdecea; }
+
+  .role-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 2px;
+  }
+  .role-title {
+    font-size: 0.72rem;
+    color: var(--gris);
+    margin-bottom: 8px;
+  }
+  .role-tasks { list-style: none; }
+  .role-tasks li {
+    font-size: 0.78rem;
+    padding: 3px 0;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .role-tasks li::before {
+    content: '→';
+    font-size: 0.7rem;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid #f4f4f0;
+    cursor: pointer;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.16s;
+  }
+  .check-box.checked { background: var(--vert); border-color: var(--vert); color: white; }
+  .checklist-item.checked-item .check-label { text-decoration: line-through; color: #aaa; }
+  .check-label { font-size: 0.87rem; line-height: 1.4; }
+
+  /* NOTES AREA */
+  .notes-area {
+    width: 100%;
+    min-height: 120px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.87rem;
+    resize: vertical;
+    background: var(--gris-clair);
+    color: var(--noir);
+    transition: border-color 0.2s;
+    margin-top: 10px;
+  }
+  .notes-area:focus { outline: none; border-color: var(--vert); background: white; }
+  .notes-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gris);
+    margin-top: 14px;
+    margin-bottom: 0;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* DECISIONS BOX */
+  .decisions-box {
+    background: var(--vert-pale);
+    border: 1.5px solid var(--vert);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+  .decisions-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--vert);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .decision-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .decision-tag {
+    background: var(--vert);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  /* NAV BUTTONS */
+  .nav-bar {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+  }
+
+  /* COMPTE RENDU */
+  .cr-section {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #e8e8e4;
+    padding: 24px;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .cr-section.visible { display: block; }
+  .cr-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--vert);
+    margin-bottom: 6px;
+  }
+  .cr-meta { font-size: 0.82rem; color: var(--gris); margin-bottom: 20px; }
+  .cr-block { margin-bottom: 20px; }
+  .cr-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--vert);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--vert-pale);
+  }
+  .cr-block p, .cr-block li {
+    font-size: 0.87rem;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+  .cr-block ul { padding-left: 16px; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: -2px;
+  }
+  .tab {
+    padding: 8px 18px;
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--gris);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.18s;
+  }
+  .tab.active { color: var(--vert); border-bottom-color: var(--vert); font-weight: 600; }
+  .tab:hover { color: var(--vert); }
+
+  /* ETAT BADGE */
+  .etat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+  .etat-dot.en-cours { background: var(--jaune); }
+  .etat-dot.fait { background: var(--vert); }
+  .etat-dot.a-venir { background: #ccc; }
+
+  /* ETABLISSEMENTS */
+  .etab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .etab-card {
+    border: 2px solid #e0e0db;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+  .etab-card:hover { border-color: var(--vert); background: var(--vert-pale); }
+  .etab-card.selected { border-color: var(--vert); background: var(--vert); color: white; }
+  .etab-icon { font-size: 1.2rem; margin-bottom: 4px; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: #e8e8e4;
+    border-radius: 20px;
+    height: 6px;
+    margin-top: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--vert);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    font-size: 0.72rem;
+    color: var(--gris);
+    margin-top: 4px;
+  }
+
+  /* INPUT fields */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .field-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    border-radius: 7px;
+    padding: 8px 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    background: var(--gris-clair);
+    transition: border-color 0.2s;
+  }
+  .field-group input:focus, .field-group select:focus {
+    outline: none;
+    border-color: var(--vert);
+    background: white;
+  }
+
+  /* SIGNATURE */
+  .emargement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .emargement-card {
+    border: 1.5px solid #e0e0db;
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .emargement-card .nom { font-size: 0.88rem; font-weight: 600; }
+  .emargement-card .role-tag { font-size: 0.7rem; color: var(--gris); margin-bottom: 8px; }
+  .emargement-card .presence-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .toggle-switch {
+    width: 36px; height: 20px;
+    background: #ccc;
+    border-radius: 20px;
+    position: relative;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .toggle-switch.on { background: var(--vert); }
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: white;
+    top: 2px; left: 2px;
+    transition: left 0.2s;
+  }
+  .toggle-switch.on::after { left: 18px; }
+
+  /* PRINT */
+  @media print {
+    .sidebar, .timer-bar, .nav-bar, .tabs, .btn { display: none !important; }
+    .main { grid-template-columns: 1fr; }
+    .section-card { display: block !important; box-shadow: none; }
+    .cr-section { display: block !important; box-shadow: none; }
+  }
+
+  @media (max-width: 700px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .header { padding: 18px 18px 14px; }
+    .content { padding: 16px 14px; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>Réunion Préparatoire<br>Edu-Togo</h1>
+    <div class="subtitle">Préparation des réunions de concertation parents / application</div>
+  </div>
+  <div class="header-meta">
+    <span class="badge">EDU-TOGO</span>
+    <span class="time">Durée prévue : 1h – 1h15</span>
+    <span class="time" id="currentDate"></span>
+  </div>
+</div>
+
+<!-- TIMER BAR -->
+<div class="timer-bar">
+  <div>
+    <div class="timer-label">Chronomètre de séance</div>
+    <div class="timer-display" id="timerDisplay">00:00</div>
+  </div>
+  <div style="color:rgba(255,255,255,0.6); font-size:0.78rem;" id="timerStatus">En attente</div>
+  <div class="timer-controls">
+    <button class="btn btn-jaune" onclick="startTimer()">▶ Démarrer</button>
+    <button class="btn btn-blanc" onclick="pauseTimer()">⏸ Pause</button>
+    <button class="btn btn-blanc" onclick="resetTimer()">↺ Reset</button>
+    <button class="btn btn-blanc" onclick="window.print()">🖨 Imprimer CR</button>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Ordre du jour</div>
+
+      <div class="agenda-item active" onclick="showSection(0)" id="nav0">
+        <div class="item-num">0</div>
+        <div class="item-info">
+          <div class="item-title">Infos & participants</div>
+          <div class="item-duration">Avant la réunion</div>
+        </div>
+        <div class="item-check" id="check0" onclick="event.stopPropagation(); toggleCheck(0)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(1)" id="nav1">
+        <div class="item-num">1</div>
+        <div class="item-info">
+          <div class="item-title">Accueil et contexte</div>
+          <div class="item-duration">10 min</div>
+        </div>
+        <div class="item-check" id="check1" onclick="event.stopPropagation(); toggleCheck(1)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(2)" id="nav2">
+        <div class="item-num">2</div>
+        <div class="item-info">
+          <div class="item-title">Périmètre & calendrier</div>
+          <div class="item-duration">10 min</div>
+        </div>
+        <div class="item-check" id="check2" onclick="event.stopPropagation(); toggleCheck(2)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(3)" id="nav3">
+        <div class="item-num">3</div>
+        <div class="item-info">
+          <div class="item-title">Rôle des APE</div>
+          <div class="item-duration">10 min</div>
+        </div>
+        <div class="item-check" id="check3" onclick="event.stopPropagation(); toggleCheck(3)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(4)" id="nav4">
+        <div class="item-num">4</div>
+        <div class="item-info">
+          <div class="item-title">Participants & groupes</div>
+          <div class="item-duration">10 min</div>
+        </div>
+        <div class="item-check" id="check4" onclick="event.stopPropagation(); toggleCheck(4)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(5)" id="nav5">
+        <div class="item-num">5</div>
+        <div class="item-info">
+          <div class="item-title">Déroulé & rôles animateurs</div>
+          <div class="item-duration">15 min</div>
+        </div>
+        <div class="item-check" id="check5" onclick="event.stopPropagation(); toggleCheck(5)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(6)" id="nav6">
+        <div class="item-num">6</div>
+        <div class="item-info">
+          <div class="item-title">Logistique & besoins</div>
+          <div class="item-duration">10 min</div>
+        </div>
+        <div class="item-check" id="check6" onclick="event.stopPropagation(); toggleCheck(6)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(7)" id="nav7">
+        <div class="item-num">7</div>
+        <div class="item-info">
+          <div class="item-title">Suivi & reporting</div>
+          <div class="item-duration">5–10 min</div>
+        </div>
+        <div class="item-check" id="check7" onclick="event.stopPropagation(); toggleCheck(7)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(8)" id="nav8">
+        <div class="item-num">8</div>
+        <div class="item-info">
+          <div class="item-title">Questions & ajustements</div>
+          <div class="item-duration">5 min</div>
+        </div>
+        <div class="item-check" id="check8" onclick="event.stopPropagation(); toggleCheck(8)">✓</div>
+      </div>
+
+      <div class="agenda-item" onclick="showSection(9)" id="nav9" style="margin-top:10px; border-top:1px solid #eee; padding-top:10px;">
+        <div class="item-num" style="background:var(--jaune); color:var(--noir);">CR</div>
+        <div class="item-info">
+          <div class="item-title">Compte-rendu final</div>
+          <div class="item-duration">Synthèse & export</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Progression</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-text" id="progressText">0 / 9 points traités</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- SECTION 0 : INFOS PRE-REUNION -->
+    <div class="section-card visible" id="section0">
+      <div class="section-header">
+        <div class="section-num">0</div>
+        <h2>Informations de séance & Feuille d'émargement</h2>
+        <span class="duration-pill">Avant réunion</span>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field-group">
+            <label>Établissement</label>
+            <input type="text" id="etablissement" placeholder="ex : Lycée de Baguida" />
+          </div>
+          <div class="field-group">
+            <label>Date</label>
+            <input type="date" id="dateReunion" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>Heure de début</label>
+            <input type="time" id="heureDebut" />
+          </div>
+          <div class="field-group">
+            <label>Lieu / Salle</label>
+            <input type="text" id="lieuReunion" placeholder="ex : Salle de direction" />
+          </div>
+        </div>
+
+        <div class="sidebar-title" style="margin-top:18px; margin-bottom:12px;">Présence des participants</div>
+        <div class="emargement-grid">
+          <div class="emargement-card">
+            <div class="nom">Sika</div>
+            <div class="role-tag">Cheffe de projet</div>
+            <div class="presence-toggle" onclick="togglePresence(this)">
+              <div class="toggle-switch on"></div> Présent·e
+            </div>
+          </div>
+          <div class="emargement-card">
+            <div class="nom">Pamela</div>
+            <div class="role-tag">Animatrice – Mobilisation</div>
+            <div class="presence-toggle" onclick="togglePresence(this)">
+              <div class="toggle-switch on"></div> Présent·e
+            </div>
+          </div>
+          <div class="emargement-card">
+            <div class="nom">Trésor</div>
+            <div class="role-tag">Animateur – Technique</div>
+            <div class="presence-toggle" onclick="togglePresence(this)">
+              <div class="toggle-switch on"></div> Présent·e
+            </div>
+          </div>
+          <div class="emargement-card">
+            <div class="nom">David</div>
+            <div class="role-tag">Vidéo / Photo</div>
+            <div class="presence-toggle" onclick="togglePresence(this)">
+              <div class="toggle-switch on"></div> Présent·e
+            </div>
+          </div>
+          <div class="emargement-card">
+            <div class="nom" id="directeurNom" contenteditable="true" style="outline:none; border-bottom:1px dashed #ccc;">Directeur / Directeur adj.</div>
+            <div class="role-tag">Direction établissement</div>
+            <div class="presence-toggle" onclick="togglePresence(this)">
+              <div class="toggle-switch on"></div> Présent·e
+            </div>
+          </div>
+          <div class="emargement-card">
+            <div class="nom" contenteditable="true" style="outline:none; border-bottom:1px dashed #ccc;">Président APE – …</div>
+            <div class="role-tag">Association parents d'élèves</div>
+            <div class="presence-toggle" onclick="togglePresence(this)">
+              <div class="toggle-switch"></div> Absent·e
+            </div>
+          </div>
+        </div>
+
+        <span class="notes-label">Notes d'introduction</span>
+        <textarea class="notes-area" id="notes0" placeholder="Observations avant le démarrage de la réunion…"></textarea>
+      </div>
+      <div class="nav-bar" style="padding:0 24px 20px;">
+        <button class="btn btn-vert" onclick="nextSection(0)">Point suivant →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 1 : ACCUEIL -->
+    <div class="section-card" id="section1">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Accueil et contexte</h2>
+        <span class="duration-pill">10 min</span>
+      </div>
+      <div class="section-body">
+        <ul class="points-list">
+          <li><span class="bullet"></span>Présentation de l'objectif de la réunion.</li>
+          <li><span class="bullet"></span>Rappel du projet Edu-Togo et des réunions de concertation avec les parents.</li>
+        </ul>
+
+        <div class="decisions-box" style="margin-top:16px;">
+          <h4>✅ Checklist animateur (Sika)</h4>
+          <ul class="checklist" id="cl1">
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Accueillir les participants et remercier la direction</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Annoncer l'ordre du jour et la durée prévue (1h–1h15)</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Présenter brièvement le projet Edu-Togo et ses objectifs</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Expliquer le rôle de cette réunion préparatoire vis-à-vis des futures réunions parents</span>
+            </li>
+          </ul>
+        </div>
+
+        <span class="notes-label">Notes – Accueil & contexte</span>
+        <textarea class="notes-area" id="notes1" placeholder="Observations, réactions des participants, points soulevés…"></textarea>
+      </div>
+      <div class="nav-bar" style="padding:0 24px 20px;">
+        <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="prevSection(1)">← Précédent</button>
+        <button class="btn btn-vert" onclick="nextSection(1)">Point suivant →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 2 : PERIMETRE -->
+    <div class="section-card" id="section2">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Périmètre et calendrier</h2>
+        <span class="duration-pill">10 min</span>
+      </div>
+      <div class="section-body">
+        <p style="font-size:0.85rem; color:var(--gris); margin-bottom:14px;">Confirmer les établissements pilotes et valider les créneaux proposés.</p>
+
+        <div class="sidebar-title" style="margin-bottom:10px;">Établissements pilotes – Sélectionner ceux concernés</div>
+        <div class="etab-grid">
+          <div class="etab-card selected" onclick="toggleEtab(this)"><div class="etab-icon">🏫</div>Baguida</div>
+          <div class="etab-card selected" onclick="toggleEtab(this)"><div class="etab-icon">🏫</div>Avedji</div>
+          <div class="etab-card selected" onclick="toggleEtab(this)"><div class="etab-icon">🏫</div>Adidogomé</div>
+          <div class="etab-card selected" onclick="toggleEtab(this)"><div class="etab-icon">🏫</div>Vakpossito</div>
+          <div class="etab-card" onclick="toggleEtab(this)"><div class="etab-icon">➕</div>Autre</div>
+        </div>
+
+        <div class="decisions-box" style="margin-top:16px;">
+          <h4>📅 Points à valider</h4>
+          <ul class="checklist">
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Proposition de créneaux mai–mi-juin présentée</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Créneaux validés par le directeur</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Jour et heure idéaux identifiés (fin d'après-midi / samedi ?)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="field-row" style="margin-top:14px;">
+          <div class="field-group">
+            <label>Créneau retenu</label>
+            <input type="text" id="creneau" placeholder="ex : Samedi 10h" />
+          </div>
+          <div class="field-group">
+            <label>Date proposée</label>
+            <input type="date" id="dateProposee" />
+          </div>
+        </div>
+
+        <span class="notes-label">Notes – Calendrier & décisions</span>
+        <textarea class="notes-area" id="notes2" placeholder="Créneaux retenus, commentaires du directeur, ajustements…"></textarea>
+      </div>
+      <div class="nav-bar" style="padding:0 24px 20px;">
+        <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="prevSection(2)">← Précédent</button>
+        <button class="btn btn-vert" onclick="nextSection(2)">Point suivant →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 3 : ROLE APE -->
+    <div class="section-card" id="section3">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Rôle des associations de parents d'élèves</h2>
+        <span class="duration-pill">10 min</span>
+      </div>
+      <div class="section-body">
+        <ul class="points-list">
+          <li><span class="bullet"></span>Clarifier la mission des présidents APE dans la mobilisation.</li>
+          <li><span class="bullet"></span>Identifier les canaux de communication (WhatsApp, relais classe, messages aux parents).</li>
+          <li><span class="bullet"></span>Définir un plan de relance avant la réunion.</li>
+        </ul>
+
+        <div class="decisions-box" style="margin-top:16px;">
+          <h4>📣 Canaux de mobilisation retenus</h4>
+          <ul class="checklist">
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Groupe WhatsApp parents par classe</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Relais via les délégués de classe</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Affiche/convocation papier envoyée via les élèves</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Relance J-2 définie et responsable identifié</span>
+            </li>
+          </ul>
+        </div>
+
+        <span class="notes-label">Responsable relance & détails plan de communication</span>
+        <textarea class="notes-area" id="notes3" placeholder="Qui fait quoi, quand, via quel canal ? Plan de relance concret…"></textarea>
+      </div>
+      <div class="nav-bar" style="padding:0 24px 20px;">
+        <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="prevSection(3)">← Précédent</button>
+        <button class="btn btn-vert" onclick="nextSection(3)">Point suivant →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 4 : PARTICIPANTS -->
+    <div class="section-card" id="section4">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Sélection des participants / groupes cibles</h2>
+        <span class="duration-pill">10 min</span>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field-group">
+            <label>Niveaux prioritaires</label>
+            <input type="text" id="niveaux" placeholder="ex : Secondaire I, II" />
+          </div>
+          <div class="field-group">
+            <label>Taille optimale par séance</label>
+            <select id="tailleGroupe">
+              <option value="">Choisir…</option>
+              <option>15 parents</option>
+              <option>20 parents</option>
+              <option>25 parents</option>
+              <option>30 parents</option>
+              <option>Autre</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="decisions-box">
+          <h4>📋 À définir</h4>
+          <ul class="checklist">
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Niveaux / classes prioritaires identifiés</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Taille optimale par séance validée (15–25 parents)</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Mécanisme d'inscription / liste des participants défini</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Nombre de séances nécessaires estimé</span>
+            </li>
+          </ul>
+        </div>
+
+        <span class="notes-label">Notes – Groupes & organisation</span>
+        <textarea class="notes-area" id="notes4" placeholder="Détails sur les groupes, mécanisme d'inscription choisi, nb de séances…"></textarea>
+      </div>
+      <div class="nav-bar" style="padding:0 24px 20px;">
+        <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="prevSection(4)">← Précédent</button>
+        <button class="btn btn-vert" onclick="nextSection(4)">Point suivant →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 5 : DEROULÉ -->
+    <div class="section-card" id="section5">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Déroulé de la réunion parents & rôles animateurs</h2>
+        <span class="duration-pill">15 min</span>
+      </div>
+      <div class="section-body">
+        <div class="roles-grid">
+          <div class="role-card sika">
+            <div class="role-name">Sika</div>
+            <div class="role-title">Cheffe de projet – Animation générale</div>
+            <ul class="role-tasks">
+              <li>Annonce ODJ et objectif</li>
+              <li>Synthèse de chaque point</li>
+              <li>Présentation chronogramme mai–mi-juin</li>
+              <li>Clarification des missions de l'équipe</li>
+              <li>Clôture & récapitulatif des décisions</li>
+            </ul>
+          </div>
+          <div class="role-card pamela">
+            <div class="role-name">Pamela</div>
+            <div class="role-title">Animatrice – Mobilisation parents</div>
+            <ul class="role-tasks">
+              <li>Idées concrètes de mobilisation APE</li>
+              <li>Messages simples à relayer (SMS, WhatsApp)</li>
+              <li>Plan d'accueil parents (sign-in, salle)</li>
+            </ul>
+          </div>
+          <div class="role-card tresor">
+            <div class="role-name">Trésor</div>
+            <div class="role-title">Animateur – Technique & logistique</div>
+            <ul class="role-tasks">
+              <li>Liste besoins matériels</li>
+              <li>Check-list technique pour chaque réunion</li>
+              <li>Plan d'activation des comptes (par groupe)</li>
+            </ul>
+          </div>
+          <div class="role-card david">
+            <div class="role-name">David</div>
+            <div class="role-title">Vidéo / Photo</div>
+            <ul class="role-tasks">
+              <li>Support visuel / vidéo prévu</li>
+              <li>Mini plan de captation (si autorisation)</li>
+              <li>Format compte rendu illustré</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="decisions-box" style="margin-top:16px;">
+          <h4>📌 Supports à valider</h4>
+          <ul class="checklist">
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Script de la réunion parents validé</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">PowerPoint de présentation prêt</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Tutoriels et fiches pratiques disponibles</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">QR code d'accès à l'application prêt</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Attribution des rôles confirmée par chaque animateur</span>
+            </li>
+          </ul>
+        </div>
+
+        <span class="notes-label">Notes – Déroulé & ajustements de rôles</span>
+        <textarea class="notes-area" id="notes5" placeholder="Ajustements convenus, observations sur les rôles, points d'attention…"></textarea>
+      </div>
+      <div class="nav-bar" style="padding:0 24px 20px;">
+        <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="prevSection(5)">← Précédent</button>
+        <button class="btn btn-vert" onclick="nextSection(5)">Point suivant →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 6 : LOGISTIQUE -->
+    <div class="section-card" id="section6">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Logistique et besoins</h2>
+        <span class="duration-pill">10 min</span>
+      </div>
+      <div class="section-body">
+        <ul class="points-list">
+          <li><span class="bullet"></span>Salle, matériel (vidéoprojecteur, connexion, prise électrique, table/tickets).</li>
+          <li><span class="bullet"></span>Besoin de traduction ou de supports simplifiés pour parents peu scolarisés.</li>
+          <li><span class="bullet"></span>Éventuels rafraîchissements, consommables.</li>
+        </ul>
+
+        <div class="decisions-box" style="margin-top:14px;">
+          <h4>🔧 Check-list logistique (Trésor)</h4>
+          <ul class="checklist">
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Salle confirmée par la direction</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Vidéoprojecteur disponible sur place</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Connexion Internet / point d'accès confirmé</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Prises électriques / multiprises prévues</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Tablettes / smartphones de démonstration prêts</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Tables et chaises en quantité suffisante</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Supports simplifiés / traduction prévus si nécessaire</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Rafraîchissements / consommables organisés</span>
+            </li>
+          </ul>
+        </div>
+
+        <span class="notes-label">Notes – Logistique & besoins spécifiques</span>
+        <textarea class="notes-area" id="notes6" placeholder="Points à prévoir, contraintes identifiées, responsable pour chaque besoin…"></textarea>
+      </div>
+      <div class="nav-bar" style="padding:0 24px 20px;">
+        <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="prevSection(6)">← Précédent</button>
+        <button class="btn btn-vert" onclick="nextSection(6)">Point suivant →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 7 : SUIVI -->
+    <div class="section-card" id="section7">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>Modalités de suivi et de reporting</h2>
+        <span class="duration-pill">5–10 min</span>
+      </div>
+      <div class="section-body">
+        <ul class="points-list">
+          <li><span class="bullet"></span>Fiche d'émargement, compte rendu, tableau de suivi des activations.</li>
+          <li><span class="bullet"></span>Comment transmettre les retours aux directions et à l'équipe projet.</li>
+        </ul>
+
+        <div class="decisions-box" style="margin-top:14px;">
+          <h4>📊 Outils de suivi à valider</h4>
+          <ul class="checklist">
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Fiche d'émargement parents préparée</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Tableau de suivi des activations défini (qui a activé, quand)</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Format du compte rendu validé (illustré par David)</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Canal de transmission des retours (email, WhatsApp projet) défini</span>
+            </li>
+            <li class="checklist-item" onclick="toggleCL(this)">
+              <div class="check-box">✓</div>
+              <span class="check-label">Délai de transmission du CR convenu</span>
+            </li>
+          </ul>
+        </div>
+
+        <span class="notes-label">Notes – Suivi & reporting</span>
+        <textarea class="notes-area" id="notes7" placeholder="Modalités retenues, responsables, délais, canal de transmission…"></textarea>
+      </div>
+      <div class="nav-bar" style="padding:0 24px 20px;">
+        <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="prevSection(7)">← Précédent</button>
+        <button class="btn btn-vert" onclick="nextSection(7)">Point suivant →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 8 : QUESTIONS -->
+    <div class="section-card" id="section8">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <h2>Questions & points d'ajustement</h2>
+        <span class="duration-pill">5 min</span>
+      </div>
+      <div class="section-body">
+        <ul class="points-list">
+          <li><span class="bullet"></span>Ajustements éventuels au plan proposé.</li>
+          <li><span class="bullet"></span>Validation des créneaux et engagements des responsables.</li>
+        </ul>
+
+        <span class="notes-label">🔴 Questions soulevées</span>
+        <textarea class="notes-area" id="notes8q" placeholder="Questions posées pendant la réunion…"></textarea>
+
+        <span class="notes-label">✅ Décisions finales & engagements</span>
+        <textarea class="notes-area" id="notes8d" placeholder="Décisions prises, personnes engagées, prochaines étapes…"></textarea>
+
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-vert" onclick="showSection(9)">📄 Générer le compte-rendu</button>
+          <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="prevSection(8)">← Précédent</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 9 : COMPTE-RENDU -->
+    <div class="cr-section" id="section9">
+      <div class="cr-title">Compte-Rendu – Réunion Préparatoire Edu-Togo</div>
+      <div class="cr-meta" id="crMeta"></div>
+
+      <div style="display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;">
+        <button class="btn btn-vert" onclick="generateCR()">🔄 Actualiser le CR</button>
+        <button class="btn btn-jaune" onclick="window.print()">🖨 Imprimer / Exporter PDF</button>
+        <button class="btn btn-blanc" style="background:#eee; color:#333;" onclick="showSection(8)">← Retour</button>
+      </div>
+
+      <div id="crContent"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// --- STATE ---
+let currentSection = 0;
+let checkedSections = new Set();
+let timerSeconds = 0;
+let timerInterval = null;
+let timerRunning = false;
+
+// --- DATE ---
+const now = new Date();
+document.getElementById('currentDate').textContent = now.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+document.getElementById('dateReunion').value = now.toISOString().split('T')[0];
+
+// --- NAVIGATION ---
+function showSection(n) {
+  document.querySelectorAll('.section-card, .cr-section').forEach(el => el.classList.remove('visible'));
+  if (n === 9) {
+    document.getElementById('section9').classList.add('visible');
+    generateCR();
+  } else {
+    document.getElementById('section' + n).classList.add('visible');
+  }
+  document.querySelectorAll('.agenda-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('nav' + n)?.classList.add('active');
+  currentSection = n;
+}
+
+function nextSection(n) {
+  toggleCheck(n);
+  showSection(n + 1);
+}
+function prevSection(n) { showSection(n - 1); }
+
+// --- CHECKS ---
+function toggleCheck(n) {
+  const el = document.getElementById('check' + n);
+  const nav = document.getElementById('nav' + n);
+  if (el.classList.contains('checked')) {
+    el.classList.remove('checked');
+    el.textContent = '✓';
+    nav.classList.remove('done');
+    checkedSections.delete(n);
+  } else {
+    el.classList.add('checked');
+    el.textContent = '✓';
+    nav.classList.add('done');
+    checkedSections.add(n);
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = 9;
+  const done = checkedSections.size;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done + ' / ' + total + ' points traités';
+}
+
+// --- CHECKLIST ITEMS ---
+function toggleCL(el) {
+  el.classList.toggle('checked-item');
+  const box = el.querySelector('.check-box');
+  box.classList.toggle('checked');
+}
+
+// --- ETABLISSEMENTS ---
+function toggleEtab(el) { el.classList.toggle('selected'); }
+
+// --- PRESENCE TOGGLE ---
+function togglePresence(el) {
+  const sw = el.querySelector('.toggle-switch');
+  sw.classList.toggle('on');
+  const label = el;
+  if (sw.classList.contains('on')) {
+    label.innerHTML = label.innerHTML.replace('Absent·e', 'Présent·e');
+  } else {
+    label.innerHTML = label.innerHTML.replace('Présent·e', 'Absent·e');
+  }
+}
+
+// --- TIMER ---
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  document.getElementById('timerStatus').textContent = '⏱ En cours…';
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+    const s = String(timerSeconds % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = m + ':' + s;
+  }, 1000);
+}
+function pauseTimer() {
+  if (!timerRunning) return;
+  timerRunning = false;
+  clearInterval(timerInterval);
+  document.getElementById('timerStatus').textContent = '⏸ En pause';
+}
+function resetTimer() {
+  pauseTimer();
+  timerSeconds = 0;
+  document.getElementById('timerDisplay').textContent = '00:00';
+  document.getElementById('timerStatus').textContent = 'En attente';
+}
+
+// --- GENERATE CR ---
+function generateCR() {
+  const etab = document.getElementById('etablissement').value || '(à renseigner)';
+  const date = document.getElementById('dateReunion').value
+    ? new Date(document.getElementById('dateReunion').value).toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'})
+    : '(date à renseigner)';
+  const heure = document.getElementById('heureDebut').value || '(heure à renseigner)';
+  const lieu = document.getElementById('lieuReunion').value || '(salle à renseigner)';
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+  const s = String(timerSeconds % 60).padStart(2, '0');
+
+  document.getElementById('crMeta').innerHTML =
+    `<strong>${etab}</strong> &nbsp;·&nbsp; ${date} &nbsp;·&nbsp; ${heure} &nbsp;·&nbsp; ${lieu} &nbsp;·&nbsp; Durée : ${m}:${s}`;
+
+  const sections = [
+    { title: 'Accueil et contexte', id: 'notes1' },
+    { title: 'Périmètre et calendrier', id: 'notes2' },
+    { title: 'Rôle des APE', id: 'notes3' },
+    { title: 'Participants & groupes cibles', id: 'notes4' },
+    { title: 'Déroulé & rôles animateurs', id: 'notes5' },
+    { title: 'Logistique et besoins', id: 'notes6' },
+    { title: 'Suivi et reporting', id: 'notes7' },
+    { title: 'Questions soulevées', id: 'notes8q' },
+    { title: 'Décisions finales & engagements', id: 'notes8d' },
+  ];
+
+  const creneau = document.getElementById('creneau').value;
+  const dateP = document.getElementById('dateProposee').value;
+  const niveaux = document.getElementById('niveaux').value;
+  const tailleG = document.getElementById('tailleGroupe').value;
+
+  const etabs = Array.from(document.querySelectorAll('.etab-card.selected')).map(e => e.textContent.trim().replace('🏫', '').replace('➕', '').trim());
+
+  let html = '';
+
+  // Meta infos
+  if (creneau || dateP || niveaux || tailleG || etabs.length) {
+    html += `<div class="cr-block"><h3>Éléments clés validés</h3><ul>`;
+    if (etabs.length) html += `<li><strong>Établissements pilotes :</strong> ${etabs.join(', ')}</li>`;
+    if (creneau) html += `<li><strong>Créneau retenu :</strong> ${creneau}</li>`;
+    if (dateP) html += `<li><strong>Date proposée :</strong> ${new Date(dateP).toLocaleDateString('fr-FR')}</li>`;
+    if (niveaux) html += `<li><strong>Niveaux prioritaires :</strong> ${niveaux}</li>`;
+    if (tailleG) html += `<li><strong>Taille de groupe :</strong> ${tailleG}</li>`;
+    html += `</ul></div>`;
+  }
+
+  sections.forEach(sec => {
+    const val = document.getElementById(sec.id)?.value?.trim();
+    if (val) {
+      html += `<div class="cr-block"><h3>${sec.title}</h3><p>${val.replace(/\n/g, '<br>')}</p></div>`;
+    } else {
+      html += `<div class="cr-block"><h3>${sec.title}</h3><p style="color:#bbb; font-style:italic;">Aucune note enregistrée.</p></div>`;
+    }
+  });
+
+  // Notes intro
+  const notes0 = document.getElementById('notes0')?.value?.trim();
+  if (notes0) {
+    html = `<div class="cr-block"><h3>Notes d'introduction</h3><p>${notes0.replace(/\n/g, '<br>')}</p></div>` + html;
+  }
+
+  document.getElementById('crContent').innerHTML = html || '<p style="color:#aaa;">Aucune note saisie durant la réunion.</p>';
+}
+</script>
+</body>
+</html>
